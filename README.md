@@ -59,7 +59,7 @@ No local authentication and no manual deployment command are involved.
 > (NOT a Worker, and without specifying any manual deploy command). With a fully
 > static Next.js export there is no Worker to deploy and no server adapter is used.
 
-## Environment variables / secrets
+## Environment variables / secrets .
 
 - **Pages project:** none required for the static site.
 - **Contact form (`/api/contact`):** secrets belong to the **existing
