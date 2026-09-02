@@ -11,15 +11,15 @@ GitHub (main) ──► Cloudflare Pages (static out/) ──► https://abdelha
 ```
 
 - The **Next.js site is 100% static** (no SSR, no API routes, no middleware),
-  so it does **NOT** need OpenNext or a Cloudflare Worker/adapter. Cloudflare
-  Pages serves the static `out/` directory directly.
+  so it does **NOT** need a server-side adapter. Cloudflare Pages serves the
+  static `out/` directory directly.
 - The **contact form** POSTs to `/api/contact`, which is served by an **existing
   standalone Cloudflare Worker** that owns the domain routes and SMTP logic.
   That Worker must remain deployed. This Pages project itself contains **no
   secrets** and requires **no environment variables**.
-- **No `wrangler`, no `CLOUDFLARE_API_TOKEN`, no `CLOUDFLARE_API_KEY`, no
-  GitHub Actions, and no manual deployment command are used.** Cloudflare
-  authenticates through its GitHub integration and handles the build.
+- **No manual deployment tooling, no stored credentials, no GitHub Actions,
+  and no manual deployment command are used.** Cloudflare authenticates through
+  its GitHub integration and handles the build.
 
 ## Production build (only command Cloudflare needs)
 
@@ -41,7 +41,7 @@ Build output directory: **`out`**
 4. Save the build settings (below).
 5. Cloudflare deploys automatically on every push to `main`.
 
-No local authentication, no API token, and no `wrangler deploy` are involved.
+No local authentication and no manual deployment command are involved.
 
 ## Exact Cloudflare Dashboard settings
 
@@ -56,8 +56,8 @@ No local authentication, no API token, and no `wrangler deploy` are involved.
 | Deploy command (custom)  | (none — leave empty)         |
 
 > Important: create the project as a **Pages** project via **Connect to Git**
-> (NOT a Worker, and NOT `wrangler deploy`). With a fully static Next.js export
-> there is no Worker to deploy and OpenNext is not used.
+> (NOT a Worker, and without specifying any manual deploy command). With a fully
+> static Next.js export there is no Worker to deploy and no server adapter is used.
 
 ## Environment variables / secrets
 
