@@ -6,10 +6,17 @@ interface ModalProps {
   open: boolean;
   onClose: () => void;
   labelledBy?: string;
+  closeLabel?: string;
   children: React.ReactNode;
 }
 
-export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  labelledBy,
+  closeLabel = "Fermer",
+  children,
+}: ModalProps) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -29,7 +36,7 @@ export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
     <div className="modal" role="dialog" aria-modal="true" aria-labelledby={labelledBy}>
       <div className="modal__backdrop" onClick={onClose} aria-hidden="true" data-modal-close />
       <div className="modal__panel">
-        <button className="modal__close" onClick={onClose} data-modal-close aria-label="Fermer">
+        <button className="modal__close" onClick={onClose} data-modal-close aria-label={closeLabel}>
           ×
         </button>
         <div className="modal__body">{children}</div>
