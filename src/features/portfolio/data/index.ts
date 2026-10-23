@@ -575,7 +575,7 @@ export interface CaseStudy {
 const cases: CaseStudy[] = [
   {
     id: "case-alinqa",
-    cover: "/assets/img/alinqa.png",
+    cover: "/assets/img/alinqa-case.png",
     num: "01",
     fr: {
       title: "ALINQA",
