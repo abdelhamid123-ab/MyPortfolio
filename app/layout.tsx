@@ -6,12 +6,12 @@ const siteUrl = "https://abdelhamidbennaoum.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Abdelhamid Bennaoum | Digital Marketer & Content Creator",
+  title: "Abdelhamid Bennaoum | UX/UI & Product Design",
   description:
-    "Abdelhamid Bennaoum — Digital Marketer & Content Creator based in Casablanca, Morocco. Projects in digital marketing, AI, content creation and UX.",
+    "Portfolio d’Abdelhamid Bennaoum, étudiant en Communication Digitale à Casablanca, orienté UX/UI, Product Design et stratégie digitale.",
   authors: [{ name: "Abdelhamid Bennaoum" }],
   keywords:
-    "Abdelhamid Bennaoum, digital marketing, content creator, AI marketing, social media, branding, content strategy, UX, Casablanca, Morocco",
+    "Abdelhamid Bennaoum, UX/UI design, product design, user experience, digital marketing, SEO, analytics, Casablanca, Maroc",
   alternates: {
     canonical: "/",
     languages: {
@@ -22,18 +22,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "Abdelhamid Bennaoum | Digital Marketer & Content Creator",
+    title: "Abdelhamid Bennaoum | UX/UI & Product Design",
     description:
-      "Digital Marketer & Content Creator based in Casablanca, Morocco. Projects in digital marketing, AI, content creation and UX.",
+      "UX/UI, Product Design et stratégie digitale — projets et études de cas d’Abdelhamid Bennaoum.",
     images: [{ url: "/assets/img/og-card.webp", width: 1200, height: 630 }],
     siteName: "Abdelhamid Bennaoum — Portfolio",
     locale: "fr_FR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdelhamid Bennaoum | Digital Marketer & Content Creator",
+    title: "Abdelhamid Bennaoum | UX/UI & Product Design",
     description:
-      "Digital Marketer & Content Creator based in Casablanca, Morocco. Projects in digital marketing, AI, content creation and UX.",
+      "UX/UI, Product Design et stratégie digitale — projets et études de cas d’Abdelhamid Bennaoum.",
     images: ["/assets/img/og-card.webp"],
   },
 };
@@ -50,10 +50,10 @@ const personJsonLd = {
   name: "Abdelhamid Bennaoum",
   url: siteUrl + "/",
   email: "mailto:abdeelhameeed@gmail.com",
-  telephone: "+212622579414",
-  jobTitle: "Digital Marketer & Content Creator",
+  telephone: "+212705644819",
+  jobTitle: "UX/UI & Product Design Student",
   description:
-    "Abdelhamid Bennaoum is a Digital Marketer and Content Creator based in Casablanca, Morocco, focused on digital marketing, AI, content creation and UX.",
+    "Abdelhamid Bennaoum is a Digital Communication student in Casablanca focused on UX/UI, Product Design and digital strategy.",
   image: siteUrl + "/assets/img/photo.webp",
   address: {
     "@type": "PostalAddress",
@@ -61,6 +61,9 @@ const personJsonLd = {
     addressCountry: "MA",
   },
   knowsAbout: [
+    "UX/UI Design",
+    "Product Design",
+    "User Experience",
     "Digital Marketing",
     "Content Creation",
     "Artificial Intelligence",
@@ -98,7 +101,7 @@ const webSiteJsonLd = {
   name: "Abdelhamid Bennaoum — Portfolio",
   url: siteUrl + "/",
   description:
-    "Portfolio of Abdelhamid Bennaoum, Digital Marketer & Content Creator based in Casablanca, Morocco.",
+    "Portfolio of Abdelhamid Bennaoum, a Digital Communication student focused on UX/UI and Product Design in Casablanca, Morocco.",
   author: { "@type": "Person", name: "Abdelhamid Bennaoum" },
 };
 
@@ -107,32 +110,23 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const analyticsEnabled = process.env.NODE_ENV === "production";
+
   return (
     <html lang="fr">
       <head>
-        {/* Google tag (gtag.js) — GA4 */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-LBCHPL5J8K"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
+        {analyticsEnabled && <>
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-LBCHPL5J8K" />
+          <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-LBCHPL5J8K');`,
-          }}
-        />
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+gtag('config', 'G-LBCHPL5J8K');` }} />
+          <script dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-P56LGH8R');`,
-          }}
-        />
+})(window,document,'script','dataLayer','GTM-P56LGH8R');` }} />
+        </>}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -145,15 +139,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </head>
       <body>
-        {/* GTM noscript */}
-        <noscript>
+        {analyticsEnabled && <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-P56LGH8R"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
-        </noscript>
+        </noscript>}
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

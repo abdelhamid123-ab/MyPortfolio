@@ -8,6 +8,7 @@ const NAV_DESKTOP = [
   { href: "#profil", num: "01", key: "nav.about" },
   { href: "#capacites", num: "02", key: "nav.skills" },
   { href: "#travaux", num: "03", key: "nav.work" },
+  { href: "#etudes", num: "04", key: "nav.cases" },
   { href: "#demarche", num: "05", key: "nav.process" },
   { href: "#contact", num: "08", key: "nav.contact" },
 ];
@@ -47,6 +48,19 @@ export function SiteHeader() {
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, [lang]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", close);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   const toggleLang = () => setLang(lang === "fr" ? "en" : "fr");
 
@@ -99,7 +113,7 @@ export function SiteHeader() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-controls="mobileMenu"
-              aria-label="Ouvrir le menu"
+              aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             >
               <span />
               <span />

@@ -45,7 +45,7 @@ export default function Home() {
       <PageState />
       <Cursor />
       <a className="skip-link" href="#main">
-        Aller au contenu principal
+        Aller au contenu principal / Skip to content
       </a>
       <SiteHeader />
       <main id="main">

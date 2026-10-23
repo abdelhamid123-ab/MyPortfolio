@@ -8,7 +8,7 @@ import { submitContact } from "../services/api";
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/abdelhamid-bennaoum-2830b5399/" },
   { label: "Instagram", href: "https://www.instagram.com/themktminds/" },
-  { label: "WhatsApp", href: "https://wa.me/212622579414" },
+  { label: "WhatsApp", href: "https://wa.me/212705644819" },
 ];
 
 type FormStatus = "idle" | "sending" | "success" | "error";
@@ -109,8 +109,8 @@ export function Contact() {
               </li>
               <li>
                 <span className="mono contact__channel-label">{t("contact.phone")}</span>
-                <a className="contact__channel-links" href="tel:+212622579414">
-                  +212 622-579414
+                <a className="contact__channel-links" href="tel:+212705644819">
+                  +212 705-644819
                 </a>
               </li>
               <li>

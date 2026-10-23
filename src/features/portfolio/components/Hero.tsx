@@ -2,25 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { rotatorWords } from "@/features/portfolio/data";
 import { useReveal } from "@/hooks/useReveal";
 
-const TICKER = [
-  "STRATÉGIE",
-  "CONTENU",
-  "SOCIAL MEDIA",
-  "BRANDING",
-  "SEO",
-  "UX/UI",
-  "CRM",
-  "AI",
-];
+const TICKER = ["UX/UI", "PRODUCT DESIGN", "USER EXPERIENCE", "WIREFRAMES", "PROTOTYPES", "ACCESSIBILITY", "SEO", "ANALYTICS"];
 
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/abdelhamid-bennaoum-2830b5399/", a11y: "hero.soc.linkedin" },
   { label: "Instagram", href: "https://www.instagram.com/themktminds/", a11y: "hero.soc.ig" },
-  { label: "WhatsApp", href: "https://wa.me/212622579414", a11y: "hero.soc.wa" },
+  { label: "WhatsApp", href: "https://wa.me/212705644819", a11y: "hero.soc.wa" },
   { label: "E-mail", href: "mailto:abdeelhameeed@gmail.com", a11y: "hero.soc.mail" },
 ];
 
@@ -89,10 +81,10 @@ export function Hero() {
                 <span>{t("hero.cta1")}</span>
                 <span className="btn__arrow" aria-hidden="true">↓</span>
               </Link>
-              <Link href="#contact" className="btn btn--ghost btn--lg">
+              <span className="btn btn--ghost btn--lg is-disabled" aria-disabled="true" title="CV à ajouter au projet">
                 <span>{t("hero.cta2")}</span>
-                <span className="btn__arrow" aria-hidden="true">→</span>
-              </Link>
+                <span className="btn__arrow" aria-hidden="true">↧</span>
+              </span>
             </div>
 
             <ul className="hero__socials" data-reveal aria-label="Réseaux sociaux">
@@ -113,16 +105,13 @@ export function Hero() {
 
           <div className="hero__visual" data-reveal>
             <div className="hero__frame">
-              <picture>
-                <source srcSet="assets/img/photo.webp" type="image/webp" />
-                <img
-                  src="assets/img/photo.jpg"
-                  alt="Abdelhamid Bennaoum"
-                  width={1200}
-                  height={800}
-                  fetchPriority="high"
-                />
-              </picture>
+              <Image
+                src="/assets/img/photo.webp"
+                alt="Abdelhamid Bennaoum, étudiant en Communication Digitale à Casablanca"
+                fill
+                priority
+                sizes="(max-width: 860px) 100vw, 36vw"
+              />
               <span className="hero__frame-tag mono">{t("hero.photoTag")}</span>
             </div>
             <span className="hero__stamp mono" aria-hidden="true">

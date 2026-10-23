@@ -10,6 +10,14 @@ export function Works() {
   const { lang, t } = useLanguage();
   const revealRef = useReveal<HTMLDivElement>();
   const [selected, setSelected] = useState<Project | null>(null);
+  const priority = ["alinqa", "flousi", "marketing-minds"];
+  const orderedProjects = projects
+    .filter((project) => !["bloom-books", "bloom-site"].includes(project.id))
+    .sort((a, b) => {
+    const ai = priority.indexOf(a.id);
+    const bi = priority.indexOf(b.id);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+    });
 
   return (
     <section className="section" id="travaux">
@@ -32,7 +40,7 @@ export function Works() {
       </div>
 
       <div className="work-list" role="list">
-        {projects.map((project, i) => {
+        {orderedProjects.map((project, i) => {
           const data = project[lang];
           return (
             <article
@@ -125,7 +133,7 @@ function ProjectDetail({ project }: { project: Project }) {
               "Projet — " + data.title
             )}`}
           >
-            {t("hero.cta2")}
+              {t("nav.cta")}
           </a>
         </div>
       </div>

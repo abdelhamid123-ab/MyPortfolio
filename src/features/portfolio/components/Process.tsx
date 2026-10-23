@@ -23,8 +23,13 @@ export function Process() {
               key={i}
             >
               <span className="process__num">0{i + 1}</span>
-              <h3 className="process__title">{step.t}</h3>
-              <p className="process__text">{step.d}</p>
+              <div className="process__content">
+                <span className={`process__status mono ${i === steps.length - 1 ? "is-learning" : ""}`}>
+                  {i === steps.length - 1 ? (lang === "fr" ? "En apprentissage" : "Learning") : (lang === "fr" ? "Pratiqué" : "Practiced")}
+                </span>
+                <h3 className="process__title">{step.t}</h3>
+                <p className="process__text">{step.d.replace(/^(Pratiqué|En apprentissage|Practiced|Learning) · /, "")}</p>
+              </div>
             </li>
           ))}
         </ol>
